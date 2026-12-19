@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal Dashboard | Vine Groove Montessori</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101f35;--navy2:#1b304b;--gold:#c6a56b;--bg:#f5f6f8;--white:#fff;--muted:#788392;--border:#e9edf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy)}
+button,input,select{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--navy);color:white;padding:25px 17px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 9px 30px;border-bottom:1px solid #ffffff20}
+.logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:23px Georgia}
+.brand strong{font:600 17px 'Playfair Display',serif}
+.brand small{display:block;color:#aab5c3;font-size:9px;letter-spacing:1.5px;margin-top:4px}
+.section-label{color:#8492a4;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:26px 10px 10px}
+.nav-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border:0;border-radius:5px;background:none;color:#cbd3de;text-align:left;font-size:12px;margin:3px 0;cursor:pointer}
+.nav-link:hover,.nav-link.active{background:#ffffff16;color:white}
+.nav-link.active{border-left:3px solid var(--gold)}
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:5}
+.topbar h2{font:600 22px 'Playfair Display',serif}
+.user{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700}
+.avatar{width:38px;height:38px;background:#efe6d6;border-radius:50%;display:grid;place-items:center;color:#80643d;font-weight:700}
+.content{padding:32px 35px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.welcome h1{font:600 30px 'Playfair Display',serif;margin-bottom:7px}
+.welcome p{font-size:12px;color:var(--muted)}
+.date{font-size:11px;color:var(--muted);background:white;border:1px solid var(--border);padding:12px 15px;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.stat{background:white;border:1px solid var(--border);border-radius:7px;padding:20px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:12px;color:var(--muted)}
+.stat-icon{width:37px;height:37px;background:#f4eee3;border-radius:7px;display:grid;place-items:center}
+.stat h3{font-size:27px;margin-bottom:5px}
+.stat small{font-size:10px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--border);border-radius:7px;padding:22px;margin-bottom:22px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.panel-head h2{font:600 20px 'Playfair Display',serif}
+.small-btn{background:var(--navy);color:white;border:0;border-radius:4px;padding:10px 13px;font-size:10px;font-weight:700;cursor:pointer}
+.small-btn:hover{background:var(--gold);color:var(--navy)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{padding:17px;border:1px solid var(--border);border-radius:5px;background:#fff;text-align:left;cursor:pointer}
+.quick:hover{border-color:var(--gold);background:#fcfaf6}
+.quick span{font-size:22px;display:block;margin-bottom:12px}
+.quick strong{font-size:12px;display:block;margin-bottom:5px}
+.quick small{font-size:10px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px 10px;border-bottom:1px solid var(--border)}
+td{padding:14px 10px;font-size:11px;border-bottom:1px solid var(--border)}
+.status{padding:5px 9px;border-radius:20px;font-size:9px;background:#edf7f0;color:#32764b}
+.status.pending{background:#fff5e4;color:#9c6b1e}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.page{display:none}
+.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:4px;background:white;font-size:12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.form-actions{margin-top:18px}
+.message{font-size:12px;color:#32764b;margin-top:12px}
+.mobile-menu{display:none;background:none;border:0;font-size:23px;cursor:pointer;color:var(--navy)}
+.logout{margin-top:35px;color:#f1b8b8}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:10px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .topbar{padding:0 17px}
+ .mobile-menu{display:block}
+ .topbar h2{font-size:17px}
+ .content{padding:23px 16px}
+ .welcome{align-items:flex-start;flex-direction:column}
+ .welcome h1{font-size:25px}
+ .stats{gap:10px}
+ .stat{padding:14px}
+ .stat h3{font-size:23px}
+ .quick-grid{gap:8px}
+ .panel{padding:16px}
+ .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">V</div>
+    <div><strong>Vine Groove</strong><small>MONTESSORI SCHOOL</small></div>
+  </div>
+
+  <div class="section-label">MAIN MENU</div>
+  <button class="nav-link active" onclick="showPage('overview',this)">▦ &nbsp; Dashboard Overview</button>
+  <button class="nav-link" onclick="showPage('teachers',this)">♙ &nbsp; Teacher Management</button>
+  <button class="nav-link" onclick="showPage('students',this)">♧ &nbsp; Student Management</button>
+  <button class="nav-link" onclick="showPage('classes',this)">▤ &nbsp; Classes & Subjects</button>
+
+  <div class="section-label">ACADEMICS</div>
+  <button class="nav-link" onclick="showPage('assignments',this)">✎ &nbsp; Assignments</button>
+  <button class="nav-link" onclick="showPage('exams',this)">▣ &nbsp; Tests & Examinations</button>
+  <button class="nav-link" onclick="showPage('results',this)">★ &nbsp; Results Approval</button>
+  <button class="nav-link" onclick="showPage('materials',this)">▧ &nbsp; Learning Materials</button>
+
+  <div class="section-label">SCHOOL MANAGEMENT</div>
+  <button class="nav-link" onclick="showPage('announcements',this)">◉ &nbsp; Announcements</button>
+  <button class="nav-link" onclick="showPage('reports',this)">▥ &nbsp; School Reports</button>
+  <button class="nav-link logout" onclick="location.href='portal.html'">↪ &nbsp; Back to Portal</button>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <h2 id="topTitle">Dashboard Overview</h2>
+    </div>
+    <div class="user"><div class="avatar">P</div><span>Principal</span></div>
+  </header>
+
+  <main class="content">
+    <section class="page active" id="overview">
+      <div class="welcome">
+        <div><h1>Welcome, Principal</h1><p>Here is an overview of your school's management portal.</p></div>
+        <div class="date" id="today"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-top">Total Students <span class="stat-icon">🎓</span></div><h3>0</h3><small>Registered students</small></div>
+        <div class="stat"><div class="stat-top">Total Teachers <span class="stat-icon">👩‍🏫</span></div><h3>0</h3><small>Registered teachers</small></div>
+        <div class="stat"><div class="stat-top">Assignments <span class="stat-icon">📝</span></div><h3>0</h3><small>Published assignments</small></div>
+        <div class="stat"><div class="stat-top">Pending Results <span class="stat-icon">📊</span></div><h3>0</h3><small>Awaiting approval</small></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Quick Management</h2></div>
+        <div class="quick-grid">
+          <button class="quick" onclick="showPage('teachers',document.querySelector('[onclick*=teachers]'))"><span>👩‍🏫</span><strong>Add Teacher</strong><small>Create a teacher account</small></button>
+          <button class="quick" onclick="showPage('students',document.querySelector('[onclick*=students]'))"><span>🎓</span><strong>Register Student</strong><small>Add a new student</small></button>
+          <button class="quick" onclick="showPage('announcements',document.querySelector('[onclick*=announcements]'))"><span>📢</span><strong>Announcement</strong><small>Share school updates</small></button>
+          <button class="quick" onclick="showPage('results',document.querySelector('[onclick*=results]'))"><span>📋</span><strong>Review Results</strong><small>Check submitted results</small></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent School Activities</h2></div>
+        <div class="empty">No activities to display yet.</div>
+      </div>
+    </section>
+
+    <section class="page" id="teachers">
+      <div class="panel">
+        <div class="panel-head"><h2>Teacher Management</h2><button class="small-btn" onclick="document.getElementById('teacherForm').style.display='block'">+ Add Teacher</button></div>
+        <div id="teacherForm" style="display:none;margin-bottom:25px">
+          <h3 style="font-size:14px;margin-bottom:15px">Create Teacher Record</h3>
+          <form onsubmit="demoSubmit(event,'teacherMessage')">
+            <div class="form-grid">
+              <div class="field"><label>Full Name</label><input required placeholder="Teacher's full name"></div>
+              <div class="field"><label>Email Address</label><input type="email" required placeholder="teacher@example.com"></div>
+              <div class="field"><label>Assigned Level</label><select required><option value="">Select level</option><option>Nursery</option><option>Primary</option><option>Secondary</option></select></div>
+              <div class="field"><label>Assigned Class</label><input required placeholder="e.g. Primary 3"></div>
+            </div>
+            <div class="form-actions"><button class="small-btn">SAVE DEMO RECORD</button></div>
+            <p class="message" id="teacherMessage"></p>
+          </form>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Email</th><th>Level</th><th>Status</th></tr></thead><tbody><tr><td colspan="4" class="empty">No teacher records yet.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="students">
+      <div class="panel">
+        <div class="panel-head"><h2>Student Management</h2><button class="small-btn" onclick="document.getElementById('studentForm').style.display='block'">+ Register Student</button></div>
+        <div id="studentForm" style="display:none;margin-bottom:25px">
+          <form onsubmit="demoSubmit(event,'studentMessage')">
+            <div class="form-grid">
+              <div class="field"><label>Student Full Name</label><input required placeholder="Student name"></div>
+              <div class="field"><label>Student ID</label><input required placeholder="Student ID"></div>
+              <div class="field"><label>Education Level</label><select required><option value="">Choose level</option><option>Nursery</option><option>Primary</option><option>Secondary</option></select></div>
+              <div class="field"><label>Class</label><input required placeholder="e.g. Primary 3"></div>
+              <div class="field"><label>Parent/Guardian Name</label><input required placeholder="Parent name"></div>
+              <div class="field"><label>Parent Email</label><input type="email" required placeholder="Parent email"></div>
+            </div>
+            <div class="form-actions"><button class="small-btn">SAVE DEMO RECORD</button></div>
+            <p class="message" id="studentMessage"></p>
+          </form>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Level</th><th>Class</th></tr></thead><tbody><tr><td colspan="4" class="empty">No student records yet.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="classes">
+      <div class="panel"><div class="panel-head"><h2>Classes & Subjects</h2></div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.9">Manage the Nursery, Primary and Secondary sections of the school. Individual classes, subject lists and teacher assignments will be configured here.</p>
+        <div class="quick-grid" style="margin-top:20px">
+          <div class="quick"><span>🧸</span><strong>Nursery</strong><small>Early childhood education</small></div>
+          <div class="quick"><span>📚</span><strong>Primary</strong><small>Primary education</small></div>
+          <div class="quick"><span>🎓</span><strong>Secondary</strong><small>Secondary education</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="assignments">
+      <div class="panel"><div class="panel-head"><h2>Assignment Management</h2></div><p class="empty">Monitor assignments created by teachers, including their classes, deadlines and submission status.</p></div>
+    </section>
+
+    <section class="page" id="exams">
+      <div class="panel"><div class="panel-head"><h2>Tests & Examinations</h2></div><p class="empty">Review test and examination papers uploaded by teachers. Manage subjects, classes, sessions and terms.</p></div>
+    </section>
+
+    <section class="page" id="results">
+      <div class="panel"><div class="panel-head"><h2>Results Approval</h2></div><p class="empty">Results submitted by teachers for principal review and publication will appear here.</p></div>
+    </section>
+
+    <section class="page" id="materials">
+      <div class="panel"><div class="panel-head"><h2>Learning Materials</h2></div><p class="empty">Monitor learning notes, videos and other resources uploaded by teachers.</p></div>
+    </section>
+
+    <section class="page" id="announcements">
+      <div class="panel"><div class="panel-head"><h2>School Announcements</h2></div>
+        <form onsubmit="demoSubmit(event,'announcementMessage')">
+          <div class="field"><label>Announcement Title</label><input required placeholder="Enter announcement title"></div>
+          <div class="field" style="margin-top:15px"><label>Announcement Message</label><input required placeholder="Write your announcement"></div>
+          <div class="field" style="margin-top:15px"><label>Audience</label><select><option>Everyone</option><option>Teachers</option><option>Students</option><option>Parents</option></select></div>
+          <button class="small-btn">SAVE DEMO ANNOUNCEMENT</button>
+          <p class="message" id="announcementMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="panel"><div class="panel-head"><h2>School Reports</h2></div><p class="empty">School enrolment, academic performance and attendance reports will be available here.</p></div>
+    </section>
+
+    <footer>© <span id="year"></span> Vine Groove Montessori School · Principal Dashboard</footer>
+  </main>
+</div>
+</div>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+ if(button && button.classList.contains('nav-link'))button.classList.add('active');
+ const labels={
+ overview:'Dashboard Overview',teachers:'Teacher Management',
+ students:'Student Management',classes:'Classes & Subjects',
+ assignments:'Assignment Management',exams:'Tests & Examinations',
+ results:'Results Approval',materials:'Learning Materials',
+ announcements:'School Announcements',reports:'School Reports'
+ };
+ document.getElementById('topTitle').textContent=labels[id];
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo(0,0);
+}
+function demoSubmit(event,messageId){
+ event.preventDefault();
+ document.getElementById(messageId).textContent=
+ 'Demonstration only: this form is not yet saving information to a database.';
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
