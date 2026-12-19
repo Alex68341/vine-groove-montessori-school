@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Portal | Vine Groove Montessori School</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#101f35;
+  --navy-light:#1b304b;
+  --gold:#c6a56b;
+  --cream:#faf8f3;
+  --muted:#718096;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+header{
+  height:85px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:white;
+  box-shadow:0 3px 20px #101f3510;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:45px;height:45px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font:25px Georgia;color:var(--gold);
+}
+.brand-name{font:700 19px 'Playfair Display',serif}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.back{font-size:13px;font-weight:600;color:var(--navy);text-decoration:none}
+.back:hover{color:var(--gold)}
+main{
+  max-width:1150px;
+  margin:65px auto;
+  padding:0 25px;
+}
+.intro{text-align:center;margin-bottom:42px}
+.eyebrow{
+  color:#a8844e;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+h1{
+  font:600 clamp(32px,5vw,46px) 'Playfair Display',serif;
+  margin-bottom:13px;
+}
+.intro p{font-size:14px;color:var(--muted);line-height:1.8}
+.portal-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.portal-card{
+  background:white;
+  border:1px solid #e8e8e5;
+  border-radius:7px;
+  padding:30px 22px;
+  text-align:center;
+  transition:.25s;
+}
+.portal-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #101f3510;
+  border-color:var(--gold);
+}
+.icon{
+  width:65px;height:65px;
+  background:var(--cream);
+  border-radius:50%;
+  display:grid;place-items:center;
+  margin:0 auto 20px;
+  font-size:27px;
+}
+.portal-card h2{
+  font:600 22px 'Playfair Display',serif;
+  margin-bottom:10px;
+}
+.portal-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  min-height:65px;
+  margin-bottom:20px;
+}
+.portal-card button{
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:13px;
+  border-radius:3px;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.5px;
+  cursor:pointer;
+}
+.portal-card button:hover{background:var(--gold);color:var(--navy)}
+.login-area{
+  display:none;
+  max-width:450px;
+  margin:40px auto;
+  background:white;
+  padding:35px;
+  border:1px solid #e8e8e5;
+  border-radius:7px;
+  box-shadow:0 12px 35px #101f350c;
+}
+.login-area h2{
+  font:600 27px 'Playfair Display',serif;
+  margin-bottom:8px;
+}
+.login-area>p{font-size:13px;color:var(--muted);margin-bottom:25px}
+.field{margin-bottom:18px}
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.field input{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:3px;
+  font:14px 'DM Sans',sans-serif;
+  outline:none;
+}
+.field input:focus{border-color:var(--gold)}
+.login-button{
+  width:100%;
+  padding:15px;
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:3px;
+  font-weight:700;
+  cursor:pointer;
+}
+.message{
+  font-size:12px;
+  margin-top:15px;
+  color:#a15a39;
+  line-height:1.7;
+}
+.back-button{
+  background:none;border:0;color:#9a7845;
+  font-size:12px;font-weight:700;
+  cursor:pointer;margin-top:18px;
+}
+.notice{
+  margin:35px auto 0;
+  max-width:650px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+footer{
+  text-align:center;
+  padding:28px;
+  color:#8b929d;
+  font-size:11px;
+}
+@media(max-width:850px){
+ .portal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ header{padding:0 5%;height:75px}
+ .brand-name{font-size:16px}
+ main{margin:45px auto}
+ .portal-grid{grid-template-columns:1fr}
+ .portal-card p{min-height:0}
+ .login-area{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand" style="text-decoration:none;color:inherit">
+    <div class="logo">V</div>
+    <div>
+      <div class="brand-name">Vine Groove</div>
+      <small>MONTESSORI SCHOOL</small>
+    </div>
+  </a>
+  <a class="back" href="index.html">← Back to Website</a>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">Digital Learning Environment</div>
+    <h1>Welcome to the School Portal</h1>
+    <p>Choose your account type to access your school's digital learning environment.</p>
+  </section>
+
+  <section class="portal-grid" id="roleGrid">
+    <article class="portal-card">
+      <div class="icon">👑</div>
+      <h2>Principal</h2>
+      <p>Manage teachers, students, assignments, examinations and academic results.</p>
+      <button onclick="selectRole('Principal')">PRINCIPAL LOGIN</button>
+    </article>
+
+    <article class="portal-card">
+      <div class="icon">👩‍🏫</div>
+      <h2>Teacher</h2>
+      <p>Upload tests and examinations, give assignments, teach and record results.</p>
+      <button onclick="selectRole('Teacher')">TEACHER LOGIN</button>
+    </article>
+
+    <article class="portal-card">
+      <div class="icon">🎓</div>
+      <h2>Student</h2>
+      <p>Access lessons, assignments, tests, examination questions and personal results.</p>
+      <button onclick="selectRole('Student')">STUDENT LOGIN</button>
+    </article>
+
+    <article class="portal-card">
+      <div class="icon">👨‍👩‍👧</div>
+      <h2>Parent</h2>
+      <p>Follow your child's assignments, attendance, academic results and progress.</p>
+      <button onclick="selectRole('Parent')">PARENT LOGIN</button>
+    </article>
+  </section>
+
+  <section class="login-area" id="loginArea">
+    <h2 id="loginTitle">Account Login</h2>
+    <p>Enter your school account details to continue.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email or Username</label>
+        <input type="text" id="email" placeholder="Enter your email or username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="login-button">SIGN IN</button>
+      <div class="message" id="message" role="status"></div>
+    </form>
+
+    <button class="back-button" onclick="backToRoles()">← CHOOSE ANOTHER ACCOUNT TYPE</button>
+  </section>
+
+  <p class="notice">
+    Access to this portal is intended for authorised school users.
+    Accounts are created and managed by the school administration.
+  </p>
+</main>
+
+<footer>
+  © <span id="year"></span> Vine Groove Montessori School · Badagry, Lagos
+</footer>
+
+<script>
+let selectedRole = '';
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('roleGrid').style.display = 'none';
+  document.getElementById('loginArea').style.display = 'block';
+  document.getElementById('loginTitle').textContent = role + ' Login';
+  document.getElementById('message').textContent = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToRoles() {
+  document.getElementById('loginArea').style.display = 'none';
+  document.getElementById('roleGrid').style.display = 'grid';
+  document.getElementById('loginForm').reset();
+  selectedRole = '';
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  document.getElementById('message').textContent =
+    'This is a demonstration login page. Real account authentication will be connected when we build the secure school backend.';
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
